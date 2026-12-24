@@ -5,6 +5,7 @@ from pydantic import Field, model_validator
 from app.models.enums import MovementType
 from app.schemas.common import InputModel, ORMModel
 from app.schemas.product import ProductBrief
+from app.schemas.user import UserBrief
 from app.schemas.warehouse import WarehouseRead
 
 
@@ -65,6 +66,9 @@ class StockMovementRead(ORMModel):
     product_id: int
     warehouse_id: int
     performed_by_id: int
+    product: ProductBrief
+    warehouse: WarehouseRead
+    performed_by: UserBrief
 
 class LowStockRead(ORMModel):
     product: ProductBrief

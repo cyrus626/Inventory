@@ -29,7 +29,7 @@ export function AuthProvider({ children }) {
       .then((me) => {
         if (!cancelled) setUser(me);
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
@@ -59,11 +59,15 @@ export function AuthProvider({ children }) {
     [user],
   );
 
-  const value = useMemo(
-    () => ({ user, loading, login, logout, hasRole }),
-    [user, loading, login, logout, hasRole],
-  );
+  // Re-reads the logged-in user from the server (used after editing the profile).
+  const refreshUser = useCallback(async () => {
+    setUser(await getMe());
+  }, []);
 
+  const value = useMemo(
+    () => ({ user, loading, login, logout, hasRole, refreshUser }),
+    [user, loading, login, logout, hasRole, refreshUser],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

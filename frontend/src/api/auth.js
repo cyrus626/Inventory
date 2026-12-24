@@ -12,3 +12,12 @@ export async function getMe() {
   const { data } = await api.get("/auth/me");
   return data;
 }
+
+export async function updateProfile(body) {
+  const { data } = await api.patch("/auth/me", body);
+  return data;
+}
+
+export async function changePassword(body) {
+  await api.post("/auth/change-password", body);
+}

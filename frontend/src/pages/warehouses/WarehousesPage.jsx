@@ -34,6 +34,7 @@ export default function WarehousesPage() {
   const columns = [
     { key: "name", header: "Name", cell: (row) => <span className="font-medium">{row.name}</span> },
     { key: "address", header: "Address", className: "hidden md:table-cell", cell: (row) => row.address ?? "-" },
+    { key: "sales", header: "Sales point", className: "hidden md:table-cell", cell: (row) => (row.is_sales_point ? "Yes" : "No"),},  
     { key: "status", header: "Status", cell: (row) => <StatusBadge active={row.is_active} /> },
   ];
   if (canEdit) {

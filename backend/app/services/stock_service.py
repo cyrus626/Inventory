@@ -215,10 +215,15 @@ def list_movements(
 
     total = db.scalar(select(func.count()).select_from(stmt.subquery()))
     page = (
-        stmt.order_by(StockMovement.created_at.desc(), StockMovement.id.desc())
+        stmt.options(
+            joinedload(StockMovement.product),
+            joinedload(StockMovement.warehouse),
+            joinedload(StockMovement.performed_by),
+        )
+        .order_by(StockMovement.created_at.desc(), StockMovement.id.desc())
         .offset(skip)
         .limit(limit)
-    )
+    )    
     return list(db.scalars(page)), total
 
 
@@ -234,3 +239,8 @@ def low_stock(db: Session) -> list[tuple[Product, int]]:
         .order_by(total, Product.name)
     )
     return [(product, int(qty)) for product, qty in db.execute(stmt)]
+
+# ---------- for other services ----------
+# A sale changes stock inside its own all-or-nothing transaction, so it needs these.
+unit_of_work = _unit_of_work
+record_movement = _apply_change

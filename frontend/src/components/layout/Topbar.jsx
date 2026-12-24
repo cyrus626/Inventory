@@ -30,7 +30,7 @@ export default function Topbar({ onMenuClick }) {
   }
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background px-4">
+    <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background px-4 print:hidden">
       <Button variant="ghost" size="icon" className="lg:hidden" onClick={onMenuClick}>
         <Menu className="size-5" />
         <span className="sr-only">Open menu</span>

@@ -4,14 +4,17 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import settings
 from app.core.exceptions import AppError, ConflictError, NotFoundError
-from app.routers import(
+from app.routers import (
     auth,
     categories,
+    customers,
     products,
+    reports,
+    sales,
     stock,
     suppliers,
     users,
-    warehouses
+    warehouses,
 )
 
 app = FastAPI(title=settings.app_name)
@@ -42,7 +45,10 @@ for router in (
     suppliers.router,
     warehouses.router,
     products.router,
-    stock.router
+    stock.router,
+    reports.router,
+    customers.router,
+    sales.router,
 ):
     app.include_router(router)
 

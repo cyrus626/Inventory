@@ -27,6 +27,7 @@ const schema = z.object({
     .min(2, "Name must be at least 2 characters")
     .max(100, "Name must be at most 100 characters"),
   address: z.string().trim().max(255, "Address must be at most 255 characters"),
+  is_sales_point: z.boolean(),
   is_active: z.boolean(),
 });
 
@@ -45,12 +46,17 @@ function WarehouseForm({ warehouse, onDone }) {
       name: warehouse?.name ?? "",
       address: warehouse?.address ?? "",
       is_active: warehouse?.is_active ?? true,
+      is_sales_point: warehouse?.is_sales_point ?? true,
     },
   });
 
   async function onSubmit(values) {
     setServerError("");
-    const body = { name: values.name, address: values.address || null };
+    const body = {
+      name: values.name,
+      address: values.address || null,
+      is_sales_point: values.is_sales_point,
+    };
     try {
       if (warehouse) {
         await update.mutateAsync({ id: warehouse.id, body: { ...body, is_active: values.is_active } });
@@ -72,6 +78,22 @@ function WarehouseForm({ warehouse, onDone }) {
       <FormField label="Address" id="address" error={errors.address}>
         <Input id="address" {...register("address")} />
       </FormField>
+
+      <Controller
+        control={control}
+        name="is_sales_point"
+        render={({ field }) => (
+          <div className="flex items-center justify-between rounded-md border p-3">
+            <div>
+              <Label htmlFor="is_sales_point">Can sell from here</Label>
+              <p className="text-sm text-muted-foreground">
+                Turn off for storage-only locations.
+              </p>
+            </div>
+            <Switch id="is_sales_point" checked={field.value} onCheckedChange={field.onChange} />
+          </div>
+        )}
+      />
 
       {warehouse && (
         <Controller

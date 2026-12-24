@@ -25,6 +25,14 @@ class PasswordChange(InputModel):
     new_password: str = Field(min_length=8, max_length=128)
 
 
+class PasswordReset(InputModel):
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+class ProfileUpdate(InputModel):
+    full_name: str = Field(min_length=2, max_length=100)
+
+
 class UserRead(ORMModel):
     id: int
     full_name: str
@@ -37,3 +45,8 @@ class UserRead(ORMModel):
 class Token(ORMModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class UserBrief(ORMModel):
+    id: int
+    full_name: str

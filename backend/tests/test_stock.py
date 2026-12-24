@@ -132,3 +132,11 @@ def test_low_stock_report(client, admin_headers, data):
     assert len(low) == 1
     assert low[0]["product"]["sku"] == "PEN-001"
     assert low[0]["total_quantity"] == 5
+
+def test_movements_include_names(client, admin_headers, data):
+    post_ok(client, "/stock/receive", stock_payload(data, 5), admin_headers)
+
+    movement = client.get("/stock/movements", headers=admin_headers).json()["items"][0]
+    assert movement["product"]["sku"] == "PEN-001"
+    assert movement["warehouse"]["name"] == "Main"
+    assert movement["performed_by"]["full_name"] == "admin user"

@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.core.exceptions import BusinessRuleError, ConflictError
 from app.core.security import hash_password, verify_password
 from app.models import User, UserRole
-from app.schemas.user import PasswordChange, UserCreate, UserUpdate
+from app.schemas.user import PasswordChange, ProfileUpdate, UserCreate, UserUpdate
 from app.services.base import apply_update, commit, get_or_404
 
 EMAIL_TAKEN = "A user with this email already exists"
@@ -83,3 +83,15 @@ def change_password(db: Session, user: User, data: PasswordChange) -> None:
         raise BusinessRuleError("Current password is incorrect")
     user.hashed_password = hash_password(data.new_password)
     db.commit()
+
+def reset_password(db: Session, user_id: int, new_password: str) -> None:
+    """Admin sets a new password for someone who forgot theirs."""
+    user = get_user(db, user_id)
+    user.hashed_password = hash_password(new_password)
+    db.commit()
+
+def update_profile(db: Session, user: User, data: ProfileUpdate) -> User:
+    user.full_name = data.full_name
+    db.commit()
+    db.refresh(user)
+    return user
