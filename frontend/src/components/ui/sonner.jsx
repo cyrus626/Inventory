@@ -1,9 +1,13 @@
 import { Toaster as Sonner } from "sonner";
 
+import { useTheme } from "@/context/ThemeContext";
+
 const Toaster = ({ ...props }) => {
+  const { resolved } = useTheme();
+
   return (
     <Sonner
-      theme="system"
+      theme={resolved}
       className="toaster group"
       style={{
         "--normal-bg": "var(--popover)",

@@ -10,6 +10,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import ThemeToggle from "./ThemeToggle";
+
 import { useAuth } from "@/context/AuthContext";
 
 export default function Topbar({ onMenuClick }) {
@@ -42,6 +44,8 @@ export default function Topbar({ onMenuClick }) {
       </div>
 
       <div className="flex-1" />
+
+      <ThemeToggle />
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

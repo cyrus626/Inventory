@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { getMe, login as loginRequest } from "@/api/auth";
 import { setUnauthorizedHandler } from "@/api/client";
+import { toast } from "sonner";
 import { clearToken, getToken, setToken } from "@/lib/token";
 
 const AuthContext = createContext(null);
@@ -14,10 +15,13 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(() => Boolean(getToken()));
 
   // When any request gets a 401, forget the user and any cached data.
+  // When any request gets a 401, forget the user and any cached data.
   useEffect(() => {
     setUnauthorizedHandler(() => {
       setUser(null);
       queryClient.clear();
+      // The id stops several simultaneous 401s from showing several toasts.
+      toast.info("Your session has expired. Please sign in again.", { id: "session-expired" });
     });
   }, [queryClient]);
 
